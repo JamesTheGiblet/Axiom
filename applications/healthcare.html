@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Healthcare Applications</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --bg-dark: #1a1814;
+    --surface: #edeae2;
+    --border: #c8c2b4;
+    --text: #2a2820;
+    --text-mid: #5a5648;
+    --text-dim: #9a9488;
+    --accent: #8b1a1a;
+    --accent-light: #c44;
+    --accent-bg: rgba(139,26,26,0.05);
+    --green: #1a5c2e;
+    --green-bg: rgba(26,92,46,0.05);
+    --green-border: rgba(26,92,46,0.3);
+    --serif: 'Cormorant Garamond', serif;
+    --mono: 'Courier Prime', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  .nav-strip {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+
+  .nav-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 16px 24px;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-item:hover { color: var(--text); background: var(--surface); }
+  .nav-item.active { color: var(--accent); background: var(--accent-bg); }
+
+  /* Sub nav for applications */
+  .sub-nav {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    background: var(--surface);
+  }
+
+  .sub-nav-item {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    padding: 10px 20px;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.2s;
+  }
+
+  .sub-nav-item:hover { color: var(--text); }
+  .sub-nav-item.active { color: var(--green); }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 2px solid var(--text);
+    animation: reveal 0.8s ease both;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--green);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+
+  h1 em { font-style: italic; color: var(--green); }
+
+  .hero-intro {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-mid);
+    max-width: 620px;
+    line-height: 1.7;
+    font-weight: 300;
+    border-left: 3px solid var(--green);
+    padding-left: 24px;
+  }
+
+  /* Stat bar */
+  .stat-bar {
+    display: flex;
+    border: 1px solid var(--border);
+    margin-top: 40px;
+    overflow: hidden;
+  }
+
+  .stat {
+    flex: 1;
+    padding: 20px 24px;
+    border-right: 1px solid var(--border);
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-value {
+    font-size: 22px;
+    color: var(--green);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    font-family: var(--mono);
+  }
+
+  /* Sections */
+  .section {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border);
+    animation: reveal 0.8s ease both;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: clamp(24px, 3.5vw, 40px);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  h2 em { font-style: italic; color: var(--green); }
+
+  p {
+    font-size: 17px;
+    color: var(--text-mid);
+    margin-bottom: 20px;
+    max-width: 660px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  p strong { color: var(--text); font-weight: 600; }
+
+  /* Problem block */
+  .problem {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+
+  .problem-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .problem p { margin: 0; font-size: 15px; }
+
+  /* Solution block */
+  .solution {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    border-left: 4px solid var(--green);
+    padding: 28px 32px;
+    margin: 32px 0;
+  }
+
+  .solution-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .solution p { margin: 0; font-size: 15px; }
+
+  /* Use case grid */
+  .use-cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  .use-case {
+    background: var(--bg);
+    padding: 28px 24px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .use-case:hover { background: var(--surface); }
+
+  .use-case-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .use-case h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .use-case p {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin: 0;
+    max-width: 100%;
+  }
+
+  .use-case-rule {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--green);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .use-case:hover .use-case-rule { transform: scaleX(1); }
+
+  /* Flow — how axiom serves healthcare */
+  .flow-table {
+    margin: 32px 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .flow-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .fh-cell {
+    padding: 12px 20px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .fh-cell:last-child { border-right: none; }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .flow-row:last-child { border-bottom: none; }
+
+  .fr-cell {
+    padding: 16px 20px;
+    border-right: 1px solid var(--border);
+    font-size: 13px;
+    font-family: var(--mono);
+    line-height: 1.6;
+    vertical-align: top;
+  }
+
+  .fr-cell:last-child { border-right: none; }
+  .fr-cell.source { color: var(--text); font-weight: 700; }
+  .fr-cell.process { color: var(--text-mid); }
+  .fr-cell.output { color: var(--green); }
+
+  /* Justitia callout */
+  .justitia {
+    background: var(--bg-dark);
+    color: #e8e4dc;
+    padding: 48px 56px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .justitia::before {
+    content: 'JUSTITIA';
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: rgba(200,180,150,0.2);
+    font-weight: 700;
+  }
+
+  .justitia-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c8a96e;
+    margin-bottom: 20px;
+  }
+
+  .justitia h3 {
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 300;
+    color: #f4f1eb;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+    font-style: italic;
+  }
+
+  .justitia p {
+    color: #9a9488;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .justitia p:last-child { margin-bottom: 0; }
+  .justitia p strong { color: #e8e4dc; }
+
+  /* Compliance checklist */
+  .checklist {
+    margin: 32px 0;
+    border: 1px solid var(--border);
+  }
+
+  .check-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-icon {
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--green);
+    font-family: var(--mono);
+    border-right: 1px solid var(--border);
+    font-weight: 700;
+  }
+
+  .check-content {
+    padding: 14px 20px;
+  }
+
+  .check-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    font-family: var(--mono);
+  }
+
+  .check-desc {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* Next page nav */
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 64px;
+  }
+
+  .page-nav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: color 0.2s;
+  }
+
+  .page-nav a:hover { color: var(--accent); }
+
+  .page-nav-next {
+    text-align: right;
+  }
+
+  .page-nav-label {
+    font-size: 14px;
+    color: var(--text);
+    font-family: var(--serif);
+    display: block;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Footer */
+  .footer {
+    background: var(--bg-dark);
+    color: #c8c2b4;
+    padding: 48px 0;
+  }
+
+  .footer-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 300;
+    color: #f4f1eb;
+  }
+
+  .footer-brand em { font-style: italic; color: #c44; }
+
+  .footer-meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #5a5648;
+    letter-spacing: 0.08em;
+    line-height: 2;
+    text-align: right;
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .stat-bar { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat:last-child { border-bottom: none; }
+    .flow-header, .flow-row { grid-template-columns: 1fr; }
+    .fh-cell, .fr-cell { border-right: none !important; }
+    .justitia { padding: 32px 24px; }
+    .page-nav { flex-direction: column; gap: 24px; }
+    .footer-inner { flex-direction: column; }
+    .footer-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Main nav -->
+  <nav class="nav-strip">
+    <a class="nav-item" href="../index.html">The Argument</a>
+    <a class="nav-item" href="../distinction.html">Distinction</a>
+    <a class="nav-item active" href="healthcare.html">Applications</a>
+    <a class="nav-item" href="../documentation.html">Documentation</a>
+    <a class="nav-item" href="../commercial.html">Commercial</a>
+  </nav>
+
+  <!-- Sub nav -->
+  <nav class="sub-nav">
+    <a class="sub-nav-item active" href="healthcare.html">Healthcare</a>
+    <a class="sub-nav-item" href="legal.html">Legal &amp; Compliance</a>
+    <a class="sub-nav-item" href="enterprise.html">Enterprise Knowledge</a>
+    <a class="sub-nav-item" href="field.html">Field &amp; Mobile</a>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-eyebrow">Applications · Healthcare</div>
+    <h1>Where a confident<br>wrong answer is<br><em>a patient safety event.</em></h1>
+    <p class="hero-intro">Healthcare is the domain where epistemic failure has the highest cost. AXIOM was designed with this in mind. Not as an AI assistant — as deterministic, auditable, sovereign knowledge infrastructure for clinical and regulatory environments.</p>
+
+    <div class="stat-bar">
+      <div class="stat">
+        <span class="stat-value">Zero</span>
+        <span class="stat-label">Hallucination by architecture</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">100%</span>
+        <span class="stat-label">Provenance on every claim</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">Air-gap</span>
+        <span class="stat-label">Capable — no cloud required</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">MHRA</span>
+        <span class="stat-label">Audit-trail native</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- The Problem -->
+  <section class="section">
+    <div class="section-num">01 — The Problem</div>
+    <h2>Healthcare doesn't have<br><em>an intelligence problem.</em></h2>
+
+    <p>The clinical knowledge exists. MHRA guidance, NICE recommendations, trial data, local protocols, formulary decisions — it is all there. The problem is that it is fragmented, hard to query, inconsistently versioned, and impossible to trust at the point of need.</p>
+
+    <div class="problem">
+      <div class="problem-label">The current reality</div>
+      <p>A clinician asking a general-purpose AI about adverse event reporting windows is trusting a probabilistic model trained on internet data of unknown provenance, unknown currency, and no audit trail. In a regulatory environment, that is not a workaround. It is a liability.</p>
+    </div>
+
+    <p>Deploying a general LLM into a clinical environment doesn't solve the trust problem. It moves it — and makes it harder to see. The confident wrong answer looks exactly like the confident right one.</p>
+
+    <div class="solution">
+      <div class="solution-label">The AXIOM approach</div>
+      <p>Ingest authoritative clinical and regulatory sources. Validate every claim at ingestion using deterministic six-lens scoring. Weight by source authority. Version every update with a supersession edge. Present via a constrained translation layer that cannot generate content outside the validated store. The knowledge was always there. AXIOM makes it trustworthy, auditable, and safe to act on.</p>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section class="section">
+    <div class="section-num">02 — Use Cases</div>
+    <h2>Four clinical contexts.<br><em>One infrastructure.</em></h2>
+
+    <div class="use-cases">
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 01</div>
+        <h3>Regulatory Compliance</h3>
+        <p>MHRA guidance, Yellow Card requirements, adverse event reporting windows — ingested, scored, versioned, and queryable. When regulations update, supersession edges ensure staff always access current guidance weighted highest, with prior versions visible and clearly marked. Audit trail native.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 02</div>
+        <h3>Clinical Protocol Access</h3>
+        <p>Local formularies, treatment protocols, dosing guidelines — sovereign to the trust, never sent to a cloud API. Ward staff query in natural language. The Extractive Semantic Translation Layer returns answers drawn only from validated, in-store content. What is not trusted is not returned.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 03</div>
+        <h3>Medical Communications</h3>
+        <p>Evidence synthesis at scale — clinical literature ingested, claims validated against source, conflicting evidence surfaced automatically, currency flagged. Writers and scientists access trusted knowledge without manual review overhead. The data was always there. AXIOM makes it auditable.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 04</div>
+        <h3>Training & Onboarding</h3>
+        <p>New clinical staff access role-specific validated knowledge from day one. Not the entire organisation's archive — the right knowledge for this role, this ward, this speciality. Onboarding becomes a data configuration problem, not a training overhead.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works in healthcare -->
+  <section class="section">
+    <div class="section-num">03 — How It Works</div>
+    <h2>Source to answer.<br><em>Every step auditable.</em></h2>
+
+    <p>Every piece of knowledge AXIOM returns to a clinician has passed through the same deterministic pipeline. Nothing is inferred at query time. Everything was validated at ingestion.</p>
+
+    <div class="flow-table">
+      <div class="flow-header">
+        <div class="fh-cell">Source</div>
+        <div class="fh-cell">AXIOM Process</div>
+        <div class="fh-cell">Output</div>
+      </div>
+      <div class="flow-row">
+        <div class="fr-cell source">MHRA Guidance Note</div>
+        <div class="fr-cell process">Deterministic extractor → Six-lens scoring → Leighton Weight → Immutable capsule</div>
+        <div class="fr-cell output">Trusted, versioned, auditable regulatory claim</div>
+      </div>
+      <div class="flow-row">
+        <div class="fr-cell source">Local protocol (PDF)</div>
+        <div class="fr-cell process">AST parser → Human actuary gate → Control trap validation → Capsule commit</div>
+        <div class="fr-cell output">Human-verified clinical procedure, cryptographically signed</div>
+      </div>
+      <div class="flow-row">
+        <div class="fr-cell source">Cochrane review</div>
+        <div class="fr-cell process">Structured extractor → Source grounding 0.94 → Temporal flag → Leighton 0.89</div>
+        <div class="fr-cell output">High-trust evidence claim with currency warning</div>
+      </div>
+      <div class="flow-row">
+        <div class="fr-cell source">Clinician query</div>
+        <div class="fr-cell process">Dual-key retrieval → Namespace mask → Slot-filling → Constrained decode</div>
+        <div class="fr-cell output">Natural language answer — grounded, provenance-attached, hallucination-free</div>
+      </div>
+      <div class="flow-row">
+        <div class="fr-cell source">Unknown / unverified</div>
+        <div class="fr-cell process">Leighton Weight below threshold → Rejected at gate</div>
+        <div class="fr-cell output"><code>{"status": "insufficient_trusted_data"}</code></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compliance -->
+  <section class="section">
+    <div class="section-num">04 — Compliance Readiness</div>
+    <h2>Built for the<br><em>regulatory environment.</em></h2>
+
+    <p>AXIOM does not require a compliance overlay. The audit trail is native to the architecture. Every claim that enters the system carries the full provenance of how it was validated, by whom, under which taxonomy version, at what timestamp.</p>
+
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-content">
+          <div class="check-title">Full claim provenance</div>
+          <div class="check-desc">Every answer traces to a specific source document, ingestion timestamp, scoring profile, and Leighton Weight. Regulator-ready by default.</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-content">
+          <div class="check-title">Versioned regulatory knowledge</div>
+          <div class="check-desc">When MHRA guidance updates, supersession edges ensure current guidance surfaces highest-weighted. Prior versions remain in store — immutable, traceable, never silently deleted.</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-content">
+          <div class="check-title">Human accountability trail</div>
+          <div class="check-desc">Every human-gated claim carries the cryptographic signature of the credentialed actuary who approved it. Classical professional accountability — not systemic AI liability.</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-content">
+          <div class="check-title">Data sovereignty</div>
+          <div class="check-desc">Sensitive clinical data never leaves the trust's infrastructure. No cloud API. No third-party data processing. Full compliance with NHS data governance requirements.</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-content">
+          <div class="check-title">Air-gap capable</div>
+          <div class="check-desc">Runs entirely on local hardware. Ward tablets, air-gapped workstations, offline field deployments. No internet connection required at query time.</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-icon">✓</div>
+        <div class="check-content">
+          <div class="check-title">EU AI Act alignment</div>
+          <div class="check-desc">AXIOM's deterministic, non-inferential architecture is categorically distinct from high-risk AI systems under the EU AI Act. The justification engine is rule-based code, not a model.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Justitia -->
+  <section class="section">
+    <div class="section-num">05 — Reference Implementation</div>
+
+    <div class="justitia">
+      <div class="justitia-label">Built on AXIOM · Healthcare Communications</div>
+      <h3>Justitia — Sovereign Healthcare Communications Infrastructure</h3>
+      <p>Justitia is a domain-specific deployment of AXIOM built for healthcare communications and regulatory compliance. It ingests MHRA guidance, clinical trial data, pharmacovigilance literature, and local protocol documents into a validated, sovereign knowledge store.</p>
+      <p>Medical writers and regulatory affairs professionals query Justitia in natural language. Every response is drawn exclusively from validated, provenance-rich content. Every answer carries its source. Every claim is traceable to the document, the version, and the scoring profile that established its trust.</p>
+      <p><strong>Justitia does not hallucinate. Architecturally, it cannot.</strong> The knowledge store only contains what passed the ingestion gate. The translation layer only returns what is in the store.</p>
+      <p style="font-family: var(--mono); font-size: 11px; color: rgba(200,180,150,0.5); margin-top: 24px; letter-spacing: 0.08em;">Reference implementation available for demonstration under NDA · Contact for enterprise onboarding</p>
+    </div>
+  </section>
+
+  <!-- Page nav -->
+  <div class="page-nav">
+    <a href="../index.html">
+      ← <span>
+        Back
+        <span class="page-nav-label">The Argument</span>
+      </span>
+    </a>
+    <a href="legal.html" class="page-nav-next">
+      <span>
+        Next
+        <span class="page-nav-label">Legal &amp; Compliance →</span>
+      </span>
+    </a>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Giblets <em>Forge.</em></div>
+    <div class="footer-meta">
+      AXIOM · Epistemic Infrastructure<br>
+      This architecture was stress-tested using a general LLM as an external review tool.<br>
+      The LLM was not in the pipeline. It never is.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

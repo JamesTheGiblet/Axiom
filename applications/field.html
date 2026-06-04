@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Field & Mobile Applications</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f4f1eb; --bg-dark:#1a1814; --surface:#edeae2; --border:#c8c2b4;
+    --text:#2a2820; --text-mid:#5a5648; --text-dim:#9a9488;
+    --accent:#8b1a1a; --accent-bg:rgba(139,26,26,0.05);
+    --color:#2a3d1a; --color-bg:rgba(42,61,26,0.05); --color-border:rgba(42,61,26,0.3);
+    --serif:'Cormorant Garamond',serif; --mono:'Courier Prime',monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--serif); font-size:16px; line-height:1.7; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px; }
+  .nav-strip { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; }
+  .nav-item { font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); padding:16px 24px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s,background 0.2s; }
+  .nav-item:hover { color:var(--text); background:var(--surface); }
+  .nav-item.active { color:var(--accent); background:var(--accent-bg); }
+  .sub-nav { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; background:var(--surface); }
+  .sub-nav-item { font-family:var(--mono); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-dim); padding:10px 20px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s; }
+  .sub-nav-item:hover { color:var(--text); }
+  .sub-nav-item.active { color:var(--color); }
+  .hero { padding:80px 0 60px; border-bottom:2px solid var(--text); animation:reveal 0.8s ease both; }
+  .hero-eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--color); margin-bottom:24px; display:flex; align-items:center; gap:16px; }
+  .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--color); }
+  h1 { font-size:clamp(36px,6vw,72px); font-weight:300; color:var(--text); line-height:1.1; letter-spacing:-0.02em; margin-bottom:32px; }
+  h1 em { font-style:italic; color:var(--color); }
+  .hero-intro { font-size:clamp(16px,2vw,20px); color:var(--text-mid); max-width:620px; line-height:1.7; font-weight:300; border-left:3px solid var(--color); padding-left:24px; }
+  .stat-bar { display:flex; border:1px solid var(--border); margin-top:40px; overflow:hidden; }
+  .stat { flex:1; padding:20px 24px; border-right:1px solid var(--border); }
+  .stat:last-child { border-right:none; }
+  .stat-value { font-size:22px; color:var(--color); font-weight:600; display:block; margin-bottom:4px; font-family:var(--mono); }
+  .stat-label { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); font-family:var(--mono); }
+  .section { padding:64px 0; border-bottom:1px solid var(--border); }
+  .section-num { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--color); margin-bottom:12px; }
+  h2 { font-size:clamp(24px,3.5vw,40px); font-weight:300; color:var(--text); line-height:1.2; margin-bottom:24px; letter-spacing:-0.01em; }
+  h2 em { font-style:italic; color:var(--color); }
+  p { font-size:17px; color:var(--text-mid); margin-bottom:20px; max-width:660px; line-height:1.8; font-weight:300; }
+  p strong { color:var(--text); font-weight:600; }
+  .hardware-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin:32px 0; }
+  .hw-card { background:var(--bg); padding:24px 20px; transition:background 0.2s; position:relative; }
+  .hw-card:hover { background:var(--surface); }
+  .hw-rule { position:absolute; top:0; left:0; right:0; height:3px; background:var(--color); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .hw-card:hover .hw-rule { transform:scaleX(1); }
+  .hw-name { font-size:14px; font-weight:600; color:var(--text); margin-bottom:6px; font-family:var(--mono); }
+  .hw-spec { font-size:11px; color:var(--color); font-family:var(--mono); margin-bottom:10px; letter-spacing:0.05em; }
+  .hw-desc { font-size:12px; color:var(--text-mid); line-height:1.6; }
+  .use-cases { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin:32px 0; }
+  .use-case { background:var(--bg); padding:28px 24px; position:relative; transition:background 0.2s; }
+  .use-case:hover { background:var(--surface); }
+  .use-case-num { font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:0.1em; margin-bottom:12px; }
+  .use-case h3 { font-size:18px; font-weight:600; color:var(--text); margin-bottom:8px; }
+  .use-case p { font-size:13px; color:var(--text-mid); line-height:1.7; margin:0; max-width:100%; }
+  .use-case-rule { position:absolute; top:0; left:0; right:0; height:3px; background:var(--color); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .use-case:hover .use-case-rule { transform:scaleX(1); }
+  .proof-block { background:var(--bg-dark); color:#e8e4dc; padding:40px 48px; margin:32px 0; position:relative; }
+  .proof-block::before { content:'PROOF OF CONCEPT'; position:absolute; top:20px; right:28px; font-family:var(--mono); font-size:10px; letter-spacing:0.3em; color:rgba(200,180,150,0.15); font-weight:700; }
+  .proof-label { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:#c8a96e; margin-bottom:16px; }
+  .proof-block p { color:#9a9488; font-size:15px; line-height:1.8; max-width:100%; margin-bottom:12px; }
+  .proof-block p:last-child { margin-bottom:0; }
+  .proof-block p strong { color:#e8e4dc; }
+  .page-nav { display:flex; justify-content:space-between; align-items:center; padding:48px 0; border-top:1px solid var(--border); margin-top:64px; }
+  .page-nav a { font-family:var(--mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; display:flex; align-items:center; gap:12px; transition:color 0.2s; }
+  .page-nav a:hover { color:var(--accent); }
+  .page-nav-label { font-size:14px; color:var(--text); font-family:var(--serif); display:block; margin-top:4px; font-style:italic; }
+  .footer { background:var(--bg-dark); color:#c8c2b4; padding:48px 0; }
+  .footer-inner { max-width:900px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .footer-brand { font-family:var(--serif); font-size:24px; font-weight:300; color:#f4f1eb; }
+  .footer-brand em { font-style:italic; color:#c44; }
+  .footer-meta { font-family:var(--mono); font-size:10px; color:#5a5648; letter-spacing:0.08em; line-height:2; text-align:right; }
+  @keyframes reveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width:640px) {
+    .stat-bar { flex-direction:column; }
+    .stat { border-right:none; border-bottom:1px solid var(--border); }
+    .page-nav { flex-direction:column; gap:24px; }
+    .footer-inner { flex-direction:column; }
+    .footer-meta { text-align:left; }
+    .proof-block { padding:28px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav-strip">
+    <a class="nav-item" href="../index.html">The Argument</a>
+    <a class="nav-item" href="../distinction.html">Distinction</a>
+    <a class="nav-item active" href="healthcare.html">Applications</a>
+    <a class="nav-item" href="../documentation.html">Documentation</a>
+    <a class="nav-item" href="../commercial.html">Commercial</a>
+  </nav>
+  <nav class="sub-nav">
+    <a class="sub-nav-item" href="healthcare.html">Healthcare</a>
+    <a class="sub-nav-item" href="legal.html">Legal &amp; Compliance</a>
+    <a class="sub-nav-item" href="enterprise.html">Enterprise Knowledge</a>
+    <a class="sub-nav-item active" href="field.html">Field &amp; Mobile</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Applications · Field &amp; Mobile</div>
+    <h1>No signal.<br>No cloud.<br><em>No problem.</em></h1>
+    <p class="hero-intro">AXIOM was built to run on the most constrained hardware available — a phone, around a full-time job, without a server farm. That constraint proved the architecture. Field and mobile deployment is not an edge case for AXIOM. It is the origin story.</p>
+    <div class="stat-bar">
+      <div class="stat"><span class="stat-value">Offline</span><span class="stat-label">First — no connection required</span></div>
+      <div class="stat"><span class="stat-value">INT4/8</span><span class="stat-label">Quantised — runs on any hardware</span></div>
+      <div class="stat"><span class="stat-value">Air-gap</span><span class="stat-label">Capable — fully isolated operation</span></div>
+      <div class="stat"><span class="stat-value">CRDT</span><span class="stat-label">Safe sync when connection restored</span></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-num">01 — The Constraint Is The Feature</div>
+    <h2>Engineered under pressure.<br><em>Proven by it.</em></h2>
+    <p>AXIOM's entire architecture was designed and validated on a Samsung S24 Ultra running Termux — no server, no cloud, no dedicated hardware. Every design decision was made under the constraint of limited RAM, limited storage, and no reliable network connection.</p>
+    <p>That constraint forced better engineering. <strong>Epistemic integrity requires architectural discipline, not massive server farms.</strong> If it runs correctly on a phone, it runs correctly anywhere.</p>
+
+    <div class="hardware-grid">
+      <div class="hw-card">
+        <div class="hw-rule"></div>
+        <div class="hw-name">Mobile Phone</div>
+        <div class="hw-spec">Snapdragon 8 Gen 3 · 12GB RAM</div>
+        <div class="hw-desc">Full AXIOM stack operational. Validated on Samsung S24 Ultra. The origin hardware.</div>
+      </div>
+      <div class="hw-card">
+        <div class="hw-rule"></div>
+        <div class="hw-name">Ward Tablet</div>
+        <div class="hw-spec">ARM CPU · 4–8GB RAM · No NPU</div>
+        <div class="hw-desc">INT4/INT8 quantisation via GGML ensures stable performance without hardware acceleration.</div>
+      </div>
+      <div class="hw-card">
+        <div class="hw-rule"></div>
+        <div class="hw-name">Air-Gapped Workstation</div>
+        <div class="hw-spec">x86 CPU · No internet · Legacy spec</div>
+        <div class="hw-desc">ONNX Runtime CPU-only execution path. No network required at any point in the pipeline.</div>
+      </div>
+      <div class="hw-card">
+        <div class="hw-rule"></div>
+        <div class="hw-name">Mini PC / Edge Node</div>
+        <div class="hw-spec">Ryzen 3300U · 16GB RAM · 256GB SSD</div>
+        <div class="hw-desc">Full stack plus sync node capability. Sub-graph snapshots compiled locally. No cloud dependency.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">02 — Use Cases</div>
+    <h2>Where connectivity<br><em>cannot be guaranteed.</em></h2>
+    <div class="use-cases">
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 01</div>
+        <h3>Remote Medical Teams</h3>
+        <p>Field medical teams operating without reliable connectivity query a locally validated clinical knowledge store. When connectivity restores, delta capsules sync safely via CRDT merge — no cold-start storm, no data loss, no conflict.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 02</div>
+        <h3>Secure Field Operations</h3>
+        <p>Defence, intelligence, and secure field contexts where data sovereignty is absolute. AXIOM operates fully air-gapped. No packet leaves the device. The validated store is local. The answer is immediate.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 03</div>
+        <h3>Industrial & Manufacturing</h3>
+        <p>Factory floor, remote site, and industrial environments with intermittent connectivity. Maintenance procedures, safety protocols, and compliance requirements accessible on-device. No dependency on a central server being reachable.</div>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 04</div>
+        <h3>Distributed Enterprise Teams</h3>
+        <p>Sales, field service, and inspection teams operating across geographies with inconsistent connectivity. Role-specific validated knowledge on device. Queries answered locally. Updates synced safely when connection is available.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">03 — The Proof</div>
+    <div class="proof-block">
+      <div class="proof-label">Built on · Samsung S24 Ultra · Termux · No server farm</div>
+      <p>AXIOM's architecture was not designed for constrained hardware as an afterthought. It was <strong>proven on constrained hardware from day one.</strong> The Justification Engine is deterministic rule-based code — no model inference, minimal compute. The Extractive Semantic Translation Layer is quantised to INT4 for CPU-only execution. The knowledge store is an LSM-tree optimised for sequential writes on flash storage.</p>
+      <p>Every architectural decision that makes AXIOM viable on a phone makes it more reliable at enterprise scale. The constraint was not a limitation. <strong>It was the test.</strong> If it runs correctly here, it runs correctly anywhere you need it to.</p>
+      <p style="font-family:var(--mono); font-size:11px; color:rgba(200,180,150,0.4); margin-top:24px; letter-spacing:0.08em;">This architecture was stress-tested using a general LLM as an external review tool. The LLM was not in the pipeline. It never is.</p>
+    </div>
+  </section>
+
+  <div class="page-nav">
+    <a href="enterprise.html">← <span>Previous<span class="page-nav-label">Enterprise Knowledge</span></span></a>
+    <a href="../distinction.html"><span>Next<span class="page-nav-label">Distinction →</span></span></a>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Giblets <em>Forge.</em></div>
+    <div class="footer-meta">AXIOM · Epistemic Infrastructure<br>The LLM was not in the pipeline. It never is.</div>
+  </div>
+</footer>
+</body>
+</html>

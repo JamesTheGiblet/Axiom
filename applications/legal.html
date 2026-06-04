@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Legal & Compliance Applications</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --bg-dark: #1a1814;
+    --surface: #edeae2;
+    --border: #c8c2b4;
+    --text: #2a2820;
+    --text-mid: #5a5648;
+    --text-dim: #9a9488;
+    --accent: #8b1a1a;
+    --accent-bg: rgba(139,26,26,0.05);
+    --color: #1a2e5c;
+    --color-bg: rgba(26,46,92,0.05);
+    --color-border: rgba(26,46,92,0.3);
+    --serif: 'Cormorant Garamond', serif;
+    --mono: 'Courier Prime', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--serif); font-size:16px; line-height:1.7; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px; }
+  .nav-strip { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; }
+  .nav-item { font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); padding:16px 24px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s, background 0.2s; }
+  .nav-item:hover { color:var(--text); background:var(--surface); }
+  .nav-item.active { color:var(--accent); background:var(--accent-bg); }
+  .sub-nav { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; background:var(--surface); }
+  .sub-nav-item { font-family:var(--mono); font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-dim); padding:10px 20px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s; }
+  .sub-nav-item:hover { color:var(--text); }
+  .sub-nav-item.active { color:var(--color); }
+  .hero { padding:80px 0 60px; border-bottom:2px solid var(--text); animation:reveal 0.8s ease both; }
+  .hero-eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--color); margin-bottom:24px; display:flex; align-items:center; gap:16px; }
+  .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--color); }
+  h1 { font-size:clamp(36px,6vw,72px); font-weight:300; color:var(--text); line-height:1.1; letter-spacing:-0.02em; margin-bottom:32px; }
+  h1 em { font-style:italic; color:var(--color); }
+  .hero-intro { font-size:clamp(16px,2vw,20px); color:var(--text-mid); max-width:620px; line-height:1.7; font-weight:300; border-left:3px solid var(--color); padding-left:24px; }
+  .stat-bar { display:flex; border:1px solid var(--border); margin-top:40px; overflow:hidden; }
+  .stat { flex:1; padding:20px 24px; border-right:1px solid var(--border); }
+  .stat:last-child { border-right:none; }
+  .stat-value { font-size:22px; color:var(--color); font-weight:600; display:block; margin-bottom:4px; font-family:var(--mono); }
+  .stat-label { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-dim); font-family:var(--mono); }
+  .section { padding:64px 0; border-bottom:1px solid var(--border); animation:reveal 0.8s ease both; }
+  .section-num { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--color); margin-bottom:12px; }
+  h2 { font-size:clamp(24px,3.5vw,40px); font-weight:300; color:var(--text); line-height:1.2; margin-bottom:24px; letter-spacing:-0.01em; }
+  h2 em { font-style:italic; color:var(--color); }
+  p { font-size:17px; color:var(--text-mid); margin-bottom:20px; max-width:660px; line-height:1.8; font-weight:300; }
+  p strong { color:var(--text); font-weight:600; }
+  .problem { background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--accent); padding:28px 32px; margin:32px 0; }
+  .problem-label { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  .problem p { margin:0; font-size:15px; }
+  .solution { background:var(--color-bg); border:1px solid var(--color-border); border-left:4px solid var(--color); padding:28px 32px; margin:32px 0; }
+  .solution-label { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--color); margin-bottom:12px; }
+  .solution p { margin:0; font-size:15px; }
+  .use-cases { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin:32px 0; }
+  .use-case { background:var(--bg); padding:28px 24px; position:relative; transition:background 0.2s; }
+  .use-case:hover { background:var(--surface); }
+  .use-case-num { font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:0.1em; margin-bottom:12px; }
+  .use-case h3 { font-size:18px; font-weight:600; color:var(--text); margin-bottom:8px; }
+  .use-case p { font-size:13px; color:var(--text-mid); line-height:1.7; margin:0; max-width:100%; }
+  .use-case-rule { position:absolute; top:0; left:0; right:0; height:3px; background:var(--color); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .use-case:hover .use-case-rule { transform:scaleX(1); }
+  .version-block { margin:32px 0; border:1px solid var(--border); overflow:hidden; }
+  .version-header { background:var(--text); color:var(--bg); font-family:var(--mono); font-size:10px; letter-spacing:0.12em; text-transform:uppercase; display:grid; grid-template-columns:1fr 1fr 1fr 100px; }
+  .vh-cell { padding:12px 16px; border-right:1px solid rgba(255,255,255,0.1); }
+  .vh-cell:last-child { border-right:none; }
+  .version-row { display:grid; grid-template-columns:1fr 1fr 1fr 100px; border-bottom:1px solid var(--border); font-size:12px; font-family:var(--mono); }
+  .version-row:last-child { border-bottom:none; }
+  .vr-cell { padding:14px 16px; border-right:1px solid var(--border); line-height:1.5; color:var(--text-mid); }
+  .vr-cell:last-child { border-right:none; }
+  .vr-cell.current { color:var(--color); font-weight:700; }
+  .vr-cell.superseded { color:var(--text-dim); text-decoration:line-through; }
+  .vr-cell.status-active { color:#2a6e3a; }
+  .vr-cell.status-sup { color:var(--accent); }
+  .checklist { margin:32px 0; border:1px solid var(--border); }
+  .check-item { display:grid; grid-template-columns:48px 1fr; border-bottom:1px solid var(--border); align-items:start; }
+  .check-item:last-child { border-bottom:none; }
+  .check-icon { padding:16px; text-align:center; font-size:14px; color:var(--color); font-family:var(--mono); border-right:1px solid var(--border); font-weight:700; }
+  .check-content { padding:14px 20px; }
+  .check-title { font-size:13px; font-weight:600; color:var(--text); margin-bottom:4px; font-family:var(--mono); }
+  .check-desc { font-size:12px; color:var(--text-dim); line-height:1.6; }
+  .page-nav { display:flex; justify-content:space-between; align-items:center; padding:48px 0; border-top:1px solid var(--border); margin-top:64px; }
+  .page-nav a { font-family:var(--mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; display:flex; align-items:center; gap:12px; transition:color 0.2s; }
+  .page-nav a:hover { color:var(--accent); }
+  .page-nav-label { font-size:14px; color:var(--text); font-family:var(--serif); display:block; margin-top:4px; font-style:italic; }
+  .footer { background:var(--bg-dark); color:#c8c2b4; padding:48px 0; }
+  .footer-inner { max-width:900px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .footer-brand { font-family:var(--serif); font-size:24px; font-weight:300; color:#f4f1eb; }
+  .footer-brand em { font-style:italic; color:#c44; }
+  .footer-meta { font-family:var(--mono); font-size:10px; color:#5a5648; letter-spacing:0.08em; line-height:2; text-align:right; }
+  @keyframes reveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width:640px) {
+    .stat-bar { flex-direction:column; }
+    .stat { border-right:none; border-bottom:1px solid var(--border); }
+    .version-header, .version-row { grid-template-columns:1fr 1fr; }
+    .vh-cell:nth-child(3), .vh-cell:nth-child(4), .vr-cell:nth-child(3), .vr-cell:nth-child(4) { display:none; }
+    .page-nav { flex-direction:column; gap:24px; }
+    .footer-inner { flex-direction:column; }
+    .footer-meta { text-align:left; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav-strip">
+    <a class="nav-item" href="../index.html">The Argument</a>
+    <a class="nav-item" href="../distinction.html">Distinction</a>
+    <a class="nav-item active" href="healthcare.html">Applications</a>
+    <a class="nav-item" href="../documentation.html">Documentation</a>
+    <a class="nav-item" href="../commercial.html">Commercial</a>
+  </nav>
+  <nav class="sub-nav">
+    <a class="sub-nav-item" href="healthcare.html">Healthcare</a>
+    <a class="sub-nav-item active" href="legal.html">Legal &amp; Compliance</a>
+    <a class="sub-nav-item" href="enterprise.html">Enterprise Knowledge</a>
+    <a class="sub-nav-item" href="field.html">Field &amp; Mobile</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Applications · Legal &amp; Compliance</div>
+    <h1>The law changed.<br><em>Does your system know?</em></h1>
+    <p class="hero-intro">Legal and compliance environments run on versioned knowledge. Statute changes. Case law evolves. Guidance is revised. AXIOM doesn't just store what the law says — it tracks what it said, what superseded it, and when. Every answer is traceable to the exact version that was authoritative at the time.</p>
+    <div class="stat-bar">
+      <div class="stat"><span class="stat-value">Versioned</span><span class="stat-label">Every regulatory update tracked</span></div>
+      <div class="stat"><span class="stat-value">Supersession</span><span class="stat-label">Edges — not silent overwrites</span></div>
+      <div class="stat"><span class="stat-value">Sovereign</span><span class="stat-label">Client data never leaves your infrastructure</span></div>
+      <div class="stat"><span class="stat-value">Auditable</span><span class="stat-label">Every answer timestamped and provenance-attached</span></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-num">01 — The Problem</div>
+    <h2>Legal knowledge isn't static.<br><em>Most systems treat it as if it is.</em></h2>
+    <p>A general AI trained on legal data has a training cutoff. It doesn't know what changed last month. It doesn't surface conflicts between an older precedent and a newer statutory instrument. And it has no mechanism to flag that the guidance it just cited was superseded six weeks ago.</p>
+    <div class="problem">
+      <div class="problem-label">The current reality</div>
+      <p>A solicitor relying on a general LLM for compliance guidance is trusting a model that cannot distinguish between current and superseded law, cannot surface jurisdictional conflicts, and cannot produce an audit trail that would survive a regulatory review. In a professional liability context, that is not a tool limitation. It is a risk exposure.</p>
+    </div>
+    <p>AXIOM treats legal and regulatory knowledge the way it actually behaves — as a versioned, mutable, jurisdictionally structured graph where currency is as important as content.</p>
+    <div class="solution">
+      <div class="solution-label">The AXIOM approach</div>
+      <p>Every statutory instrument, case summary, and regulatory update enters the store with temporal validity scoring and a domain taxonomy namespace. When guidance is revised, a deterministic supersession edge connects old and new. Queries surface the current authoritative version — weighted highest — with prior versions visible, clearly marked, and never silently deleted. Every answer is auditable to the exact regulatory version active at query time.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">02 — Versioned Knowledge in Practice</div>
+    <h2>Nothing deleted.<br><em>Everything ordered.</em></h2>
+    <p>When regulations change, AXIOM doesn't overwrite. It creates a supersession edge — a cryptographically verified link between the old node and the new. The store is immutable. The graph evolves. The history is always there.</p>
+
+    <div class="version-block">
+      <div class="version-header">
+        <div class="vh-cell">Document</div>
+        <div class="vh-cell">Claim</div>
+        <div class="vh-cell">Superseded by</div>
+        <div class="vh-cell">Status</div>
+      </div>
+      <div class="version-row">
+        <div class="vr-cell superseded">UK GDPR Art. 13 (2021)</div>
+        <div class="vr-cell superseded">Right to erasure — 30 day window</div>
+        <div class="vr-cell">ICO Guidance v2.1 (2023)</div>
+        <div class="vr-cell status-sup">Superseded</div>
+      </div>
+      <div class="version-row">
+        <div class="vr-cell current">ICO Guidance v2.1 (2023)</div>
+        <div class="vr-cell current">Right to erasure — revised conditions apply</div>
+        <div class="vr-cell">—</div>
+        <div class="vr-cell status-active">Active · LW 0.91</div>
+      </div>
+      <div class="version-row">
+        <div class="vr-cell superseded">FCA COBS 4.2 (2019)</div>
+        <div class="vr-cell superseded">Suitability assessment — annual review</div>
+        <div class="vr-cell">FCA COBS 4.2 (2022 revision)</div>
+        <div class="vr-cell status-sup">Superseded</div>
+      </div>
+      <div class="version-row">
+        <div class="vr-cell current">FCA COBS 4.2 (2022)</div>
+        <div class="vr-cell current">Suitability — ongoing, not periodic</div>
+        <div class="vr-cell">—</div>
+        <div class="vr-cell status-active">Active · LW 0.94</div>
+      </div>
+    </div>
+    <p style="font-size:12px; color:var(--text-dim); font-family:var(--mono);">Superseded nodes remain in the immutable store — never deleted. Queries surface active nodes highest-weighted. The full version history is always accessible and auditable.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-num">03 — Use Cases</div>
+    <h2>Four legal contexts.<br><em>One infrastructure.</em></h2>
+    <div class="use-cases">
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 01</div>
+        <h3>Regulatory Compliance</h3>
+        <p>FCA, ICO, CMA, MHRA, Companies House — ingested, scored, versioned. Compliance officers query in natural language. Conflicting obligations surfaced automatically. Every answer traceable to the exact regulatory version that was active.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 02</div>
+        <h3>Policy Interpretation</h3>
+        <p>Internal policies, procedures, and operating standards — sovereign to the organisation, validated at ingestion, queryable by role. New staff access the right policy for their function without navigating the entire archive.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 03</div>
+        <h3>Contract & Precedent Research</h3>
+        <p>Case summaries, precedent libraries, and jurisdiction-specific guidance — weighted by authority level. Conflicting precedents surfaced and flagged. No hallucinated case citations. What is not in the validated store is not returned.</p>
+      </div>
+      <div class="use-case">
+        <div class="use-case-rule"></div>
+        <div class="use-case-num">CASE 04</div>
+        <h3>Audit-Ready Outputs</h3>
+        <p>Every query logged as a timestamped SCP capsule. Every answer provenance-attached. Regulatory investigations, internal audits, and compliance reviews can trace any output back to its exact source, version, and validation profile.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">04 — Compliance Readiness</div>
+    <h2>Built for professional<br><em>liability environments.</em></h2>
+    <div class="checklist">
+      <div class="check-item"><div class="check-icon">✓</div><div class="check-content"><div class="check-title">Jurisdictional namespace separation</div><div class="check-desc">UK, EU, US, and other jurisdictions maintained as separate domain sub-graphs. Cross-jurisdictional conflicts surfaced explicitly, never silently merged.</div></div></div>
+      <div class="check-item"><div class="check-icon">✓</div><div class="check-content"><div class="check-title">Version-accurate query responses</div><div class="check-desc">Every answer reflects the regulatory version active at the time of query. Historical queries can be replayed against the store state at any prior timestamp.</div></div></div>
+      <div class="check-item"><div class="check-icon">✓</div><div class="check-content"><div class="check-title">No hallucinated citations</div><div class="check-desc">The Extractive Semantic Translation Layer cannot generate case names, statute references, or document titles that are not in the validated store. Architecturally impossible.</div></div></div>
+      <div class="check-item"><div class="check-icon">✓</div><div class="check-content"><div class="check-title">Client data sovereignty</div><div class="check-desc">Sensitive client matter data never leaves the firm's infrastructure. No cloud processing. Full compliance with SRA and Bar Standards Board data governance requirements.</div></div></div>
+      <div class="check-item"><div class="check-icon">✓</div><div class="check-content"><div class="check-title">Human accountability trail</div><div class="check-desc">Every human-gated claim carries the cryptographic signature of the professional who approved it. Professional liability is explicit, traceable, and defensible.</div></div></div>
+    </div>
+  </section>
+
+  <div class="page-nav">
+    <a href="healthcare.html">← <span>Previous<span class="page-nav-label">Healthcare</span></span></a>
+    <a href="enterprise.html"><span>Next<span class="page-nav-label">Enterprise Knowledge →</span></span></a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Giblets <em>Forge.</em></div>
+    <div class="footer-meta">AXIOM · Epistemic Infrastructure<br>The LLM was not in the pipeline. It never is.</div>
+  </div>
+</footer>
+</body>
+</html>
