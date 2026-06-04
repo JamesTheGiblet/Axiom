@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — The Distinction</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:#f4f1eb; --bg-dark:#1a1814; --surface:#edeae2; --border:#c8c2b4;
+    --text:#2a2820; --text-mid:#5a5648; --text-dim:#9a9488;
+    --accent:#8b1a1a; --accent-bg:rgba(139,26,26,0.05);
+    --bad:#8b1a1a; --good:#1a5c2e;
+    --serif:'Cormorant Garamond',serif; --mono:'Courier Prime',monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--serif); font-size:16px; line-height:1.7; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px; }
+  .nav-strip { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; }
+  .nav-item { font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); padding:16px 24px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s,background 0.2s; }
+  .nav-item:hover { color:var(--text); background:var(--surface); }
+  .nav-item.active { color:var(--accent); background:var(--accent-bg); }
+  .hero { padding:80px 0 60px; border-bottom:2px solid var(--text); animation:reveal 0.8s ease both; }
+  .hero-eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:16px; }
+  .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--accent); }
+  h1 { font-size:clamp(36px,6vw,72px); font-weight:300; color:var(--text); line-height:1.1; letter-spacing:-0.02em; margin-bottom:32px; }
+  h1 em { font-style:italic; color:var(--accent); }
+  .hero-intro { font-size:clamp(16px,2vw,20px); color:var(--text-mid); max-width:620px; line-height:1.7; font-weight:300; border-left:3px solid var(--accent); padding-left:24px; }
+  .section { padding:64px 0; border-bottom:1px solid var(--border); animation:reveal 0.8s ease both; }
+  .section-num { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--accent); margin-bottom:12px; }
+  h2 { font-size:clamp(24px,3.5vw,40px); font-weight:300; color:var(--text); line-height:1.2; margin-bottom:24px; letter-spacing:-0.01em; }
+  h2 em { font-style:italic; color:var(--accent); }
+  p { font-size:17px; color:var(--text-mid); margin-bottom:20px; max-width:660px; line-height:1.8; font-weight:300; }
+  p strong { color:var(--text); font-weight:600; }
+
+  /* Full comparison table */
+  .comparison { margin:40px 0; border:1px solid var(--border); overflow:hidden; }
+  .comparison-header { display:grid; grid-template-columns:200px 1fr 1fr; background:var(--text); color:var(--bg); font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; }
+  .ch-cell { padding:14px 20px; border-right:1px solid rgba(255,255,255,0.1); }
+  .ch-cell:last-child { border-right:none; }
+  .ch-cell.axiom-col { color:#c8a96e; }
+  .comparison-row { display:grid; grid-template-columns:200px 1fr 1fr; border-bottom:1px solid var(--border); }
+  .comparison-row:last-child { border-bottom:none; }
+  .comparison-row:nth-child(even) { background:var(--surface); }
+  .cr-cell { padding:16px 20px; border-right:1px solid var(--border); font-size:12px; font-family:var(--mono); line-height:1.6; vertical-align:top; }
+  .cr-cell:last-child { border-right:none; }
+  .cr-cell.label { color:var(--text); font-weight:700; font-size:11px; }
+  .cr-cell.bad { color:var(--bad); }
+  .cr-cell.good { color:var(--good); }
+
+  /* The six objections */
+  .objection { margin-bottom:48px; padding-bottom:48px; border-bottom:1px solid var(--border); }
+  .objection:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .obj-q { font-size:clamp(18px,2.5vw,26px); font-weight:300; color:var(--text); font-style:italic; margin-bottom:20px; line-height:1.3; }
+  .obj-a { font-size:16px; color:var(--text-mid); line-height:1.8; max-width:660px; }
+  .obj-a strong { color:var(--text); font-weight:600; }
+  .obj-num { font-family:var(--mono); font-size:10px; letter-spacing:0.15em; color:var(--text-dim); margin-bottom:12px; }
+
+  .thesis { background:var(--bg-dark); color:#e8e4dc; padding:48px 56px; margin:40px 0; }
+  .thesis p { font-size:clamp(17px,2.2vw,22px); color:#e8e4dc; font-style:italic; font-weight:300; line-height:1.65; max-width:100%; margin:0; }
+  .thesis p strong { color:#fff; font-style:normal; }
+
+  .page-nav { display:flex; justify-content:space-between; align-items:center; padding:48px 0; border-top:1px solid var(--border); margin-top:64px; }
+  .page-nav a { font-family:var(--mono); font-size:11px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); text-decoration:none; display:flex; align-items:center; gap:12px; transition:color 0.2s; }
+  .page-nav a:hover { color:var(--accent); }
+  .page-nav-label { font-size:14px; color:var(--text); font-family:var(--serif); display:block; margin-top:4px; font-style:italic; }
+  .footer { background:var(--bg-dark); color:#c8c2b4; padding:48px 0; }
+  .footer-inner { max-width:900px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .footer-brand { font-family:var(--serif); font-size:24px; font-weight:300; color:#f4f1eb; }
+  .footer-brand em { font-style:italic; color:#c44; }
+  .footer-meta { font-family:var(--mono); font-size:10px; color:#5a5648; letter-spacing:0.08em; line-height:2; text-align:right; }
+  @keyframes reveal { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  @media (max-width:640px) {
+    .comparison-header, .comparison-row { grid-template-columns:1fr; }
+    .ch-cell, .cr-cell { border-right:none !important; }
+    .page-nav { flex-direction:column; gap:24px; }
+    .footer-inner { flex-direction:column; }
+    .footer-meta { text-align:left; }
+    .thesis { padding:32px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav-strip">
+    <a class="nav-item" href="index.html">The Argument</a>
+    <a class="nav-item active" href="distinction.html">Distinction</a>
+    <a class="nav-item" href="applications/healthcare.html">Applications</a>
+    <a class="nav-item" href="documentation.html">Documentation</a>
+    <a class="nav-item" href="commercial.html">Commercial</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">The Distinction</div>
+    <h1>AXIOM is not AI.<br><em>That is the point.</em></h1>
+    <p class="hero-intro">The market is saturated with AI products that promise intelligence. AXIOM makes a different promise — one that is more valuable in regulated, high-stakes, and compliance-critical environments. Deterministic. Auditable. Incapable of the problem it was designed to prevent.</p>
+  </header>
+
+  <!-- Full comparison table -->
+  <section class="section">
+    <div class="section-num">01 — Side By Side</div>
+    <h2>Every dimension<br><em>that matters to a CISO.</em></h2>
+
+    <div class="comparison">
+      <div class="comparison-header">
+        <div class="ch-cell">Capability</div>
+        <div class="ch-cell">Standard LLM Deployment</div>
+        <div class="ch-cell axiom-col">AXIOM</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Source provenance</div>
+        <div class="cr-cell bad">None — training data opaque, sources unverifiable</div>
+        <div class="cr-cell good">Full — every claim traced to exact source document, version, and ingestion timestamp</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Confidence grounding</div>
+        <div class="cr-cell bad">Fluency-based — confident prose regardless of underlying knowledge quality</div>
+        <div class="cr-cell good">Six-lens deterministic scoring — Leighton Weight as a Linearly Scaled Epistemic Vector Calculation</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Scoring mechanism</div>
+        <div class="cr-cell bad">Model inference — non-deterministic, different result possible on identical input</div>
+        <div class="cr-cell good">Deterministic rule-based logic — identical input always produces identical output</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Temporal validity</div>
+        <div class="cr-cell bad">Training cutoff opaque — model cannot know if its knowledge is current</div>
+        <div class="cr-cell good">Flagged at ingestion — domain-specific decay thresholds, re-validation scheduled automatically</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Versioned knowledge</div>
+        <div class="cr-cell bad">No versioning — updated training data silently replaces prior knowledge</div>
+        <div class="cr-cell good">Supersession edges — prior versions immutable in store, current version highest-weighted</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Audit trail</div>
+        <div class="cr-cell bad">None — no traceable path from output to source</div>
+        <div class="cr-cell good">SCP capsule per interaction — causally ordered, cryptographically hashed, regulator-ready</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Hallucination risk</div>
+        <div class="cr-cell bad">Inherent and architectural — cannot be engineered out of a generative model</div>
+        <div class="cr-cell good">Structurally eliminated — Extractive Semantic Translation Layer cannot generate content outside the validated store</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Data sovereignty</div>
+        <div class="cr-cell bad">Data sent to third-party infrastructure — vendor terms govern processing and retention</div>
+        <div class="cr-cell good">Fully sovereign — no cloud dependency, no external API, no data leaves the organisation</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Human accountability</div>
+        <div class="cr-cell bad">Systemic liability — when it fails, no individual is accountable</div>
+        <div class="cr-cell good">Classical professional accountability — every human-gated claim cryptographically signed by the approving operator</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Offline capability</div>
+        <div class="cr-cell bad">Cloud-dependent — requires connectivity for every query</div>
+        <div class="cr-cell good">Offline-first — full capability on device with no network connection required</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">Regulatory readiness</div>
+        <div class="cr-cell bad">Requires extensive human review overlay as a workaround</div>
+        <div class="cr-cell good">Provenance-native — audit-ready by architecture, not by process overlay</div>
+      </div>
+      <div class="comparison-row">
+        <div class="cr-cell label">EU AI Act classification</div>
+        <div class="cr-cell bad">High-risk AI system in regulated domains — significant compliance burden</div>
+        <div class="cr-cell good">Rule-based deterministic system — categorically distinct from high-risk AI under the Act</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The six CISO objections -->
+  <section class="section">
+    <div class="section-num">02 — The Hard Questions</div>
+    <h2>What a CISO will ask.<br><em>And the answers.</em></h2>
+
+    <div class="objection">
+      <div class="obj-num">OBJECTION 01</div>
+      <div class="obj-q">"How do I know the data going in is trustworthy?"</div>
+      <div class="obj-a">You know because every claim was validated before it entered the store — not at query time under pressure, but at ingestion, calmly, against explicit scoring criteria. The Justification Engine applies deterministic six-lens scoring to every claim. Low-trust claims are rejected. Human-gated claims carry the cryptographic signature of the credentialed operator who approved them. <strong>The store only contains what passed the gate.</strong></div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-num">OBJECTION 02</div>
+      <div class="obj-q">"What happens when regulations change?"</div>
+      <div class="obj-a">AXIOM creates a supersession edge — a cryptographically verified link between the old regulatory node and the new. The store is immutable. Both versions remain permanently. Queries surface the current version highest-weighted. Prior versions are visible and clearly marked. <strong>Nothing is silently overwritten. Everything is traceable.</strong> The taxonomy itself is versioned — older capsules remain validated against the exact taxonomy version that was active when they were signed.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-num">OBJECTION 03</div>
+      <div class="obj-q">"Can it hallucinate?"</div>
+      <div class="obj-a">No. Not because it was trained not to, or instructed not to, or filtered afterward. Because the Extractive Semantic Translation Layer uses constrained decoding with slot-filling — key domain nouns, metrics, and values are selected directly from the validated store's token lookup map. <strong>It is architecturally incapable of generating content that is not in the store.</strong> If the store doesn't contain a trusted answer, it returns: <code>{"status": "insufficient_trusted_data"}</code>. The system never guesses.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-num">OBJECTION 04</div>
+      <div class="obj-q">"What if a device is lost or compromised?"</div>
+      <div class="obj-a">The upstream sync node maintains an immutable fast-path Revocation List. When a device key is flagged as compromised, the node immediately rejects all capsule transactions signed by that key post-timestamp and broadcasts a lightweight revocation token down the Event-Sourced Cryptographic Ledger to isolate the actor instantly. <strong>A compromised key cannot poison the knowledge graph.</strong></div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-num">OBJECTION 05</div>
+      <div class="obj-q">"Who is liable when something goes wrong?"</div>
+      <div class="obj-a">The operator who approved the claim. Every human-gated claim carries a cryptographic signature identifying exactly which credentialed professional approved it, when, under which taxonomy version. This is not a new risk — it is the resurrection of <strong>classical professional accountability.</strong> The difference from a general AI deployment is that with AXIOM, you can answer this question. With a general LLM, you cannot.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-num">OBJECTION 06</div>
+      <div class="obj-q">"Is this really AI, and does the EU AI Act apply?"</div>
+      <div class="obj-a">AXIOM's Justification Engine is not a model. It is deterministic, rule-based code. The domain taxonomy matching is a structural lookup. The Leighton Weight is a formula. The scoring rules are verified via formal property verification against synthetic claim matrices. <strong>AXIOM is categorically distinct from high-risk AI systems under the EU AI Act.</strong> The Extractive Semantic Translation Layer is a constrained decoder — it formats data, it does not reason about it.</div>
+    </div>
+  </section>
+
+  <div class="thesis">
+    <p>The industry built AI that <strong>requires you to trust the model.</strong> AXIOM builds infrastructure that <strong>requires the model to earn trust</strong> — claim by claim, source by source, timestamp by timestamp. That is not a limitation. That is the product.</p>
+  </div>
+
+  <div class="page-nav">
+    <a href="index.html">← <span>Back<span class="page-nav-label">The Argument</span></span></a>
+    <a href="applications/healthcare.html"><span>Next<span class="page-nav-label">Applications →</span></span></a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Giblets <em>Forge.</em></div>
+    <div class="footer-meta">AXIOM · Epistemic Infrastructure<br>The LLM was not in the pipeline. It never is.</div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Commercial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4f1eb; --bg-dark:#1a1814; --surface:#edeae2; --border:#c8c2b4; --text:#2a2820; --text-mid:#5a5648; --text-dim:#9a9488; --accent:#8b1a1a; --accent-bg:rgba(139,26,26,0.05); --serif:'Cormorant Garamond',serif; --mono:'Courier Prime',monospace; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--serif); font-size:16px; line-height:1.7; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px; }
+  .nav-strip { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; }
+  .nav-item { font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); padding:16px 24px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s,background 0.2s; }
+  .nav-item:hover { color:var(--text); background:var(--surface); }
+  .nav-item.active { color:var(--accent); background:var(--accent-bg); }
+  .hero { padding:80px 0 60px; border-bottom:2px solid var(--text); }
+  .hero-eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:16px; }
+  .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--accent); }
+  h1 { font-size:clamp(36px,6vw,72px); font-weight:300; color:var(--text); line-height:1.1; letter-spacing:-0.02em; margin-bottom:32px; }
+  h1 em { font-style:italic; color:var(--accent); }
+  .hero-intro { font-size:clamp(16px,2vw,20px); color:var(--text-mid); max-width:620px; line-height:1.7; font-weight:300; border-left:3px solid var(--accent); padding-left:24px; }
+  .section { padding:64px 0; border-bottom:1px solid var(--border); }
+  .section-num { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; color:var(--accent); margin-bottom:12px; }
+  h2 { font-size:clamp(24px,3.5vw,40px); font-weight:300; color:var(--text); line-height:1.2; margin-bottom:24px; letter-spacing:-0.01em; }
+  h2 em { font-style:italic; color:var(--accent); }
+  p { font-size:17px; color:var(--text-mid); margin-bottom:20px; max-width:660px; line-height:1.8; font-weight:300; }
+  p strong { color:var(--text); font-weight:600; }
+  .engagement-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin:32px 0; }
+  .eng-card { background:var(--bg); padding:32px 24px; position:relative; transition:background 0.2s; }
+  .eng-card:hover { background:var(--surface); }
+  .eng-rule { position:absolute; top:0; left:0; right:0; height:3px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform 0.3s; }
+  .eng-card:hover .eng-rule { transform:scaleX(1); }
+  .eng-type { font-family:var(--mono); font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-dim); margin-bottom:12px; }
+  .eng-title { font-size:20px; font-weight:600; color:var(--text); margin-bottom:10px; }
+  .eng-desc { font-size:13px; color:var(--text-mid); line-height:1.7; }
+  .contact-block { background:var(--bg-dark); color:#e8e4dc; padding:64px 56px; margin:48px 0; }
+  .contact-label { font-family:var(--mono); font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:#c8a96e; margin-bottom:20px; }
+  .contact-block h3 { font-size:clamp(24px,3.5vw,40px); font-weight:300; color:#f4f1eb; margin-bottom:20px; font-style:italic; letter-spacing:-0.01em; }
+  .contact-block p { color:#9a9488; font-size:15px; line-height:1.8; max-width:100%; margin-bottom:20px; }
+  .contact-block p strong { color:#e8e4dc; }
+  .contact-details { margin-top:32px; border-top:1px solid rgba(255,255,255,0.08); padding-top:32px; }
+  .contact-row { display:flex; gap:24px; margin-bottom:16px; font-family:var(--mono); font-size:12px; align-items:baseline; }
+  .contact-key { color:#5a5648; min-width:140px; letter-spacing:0.08em; }
+  .contact-val { color:#c8c2b4; }
+  .footer { background:var(--bg-dark); color:#c8c2b4; padding:48px 0; }
+  .footer-inner { max-width:900px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .footer-brand { font-family:var(--serif); font-size:24px; font-weight:300; color:#f4f1eb; }
+  .footer-brand em { font-style:italic; color:#c44; }
+  .footer-tagline { font-family:var(--serif); font-size:14px; color:#5a5648; font-style:italic; margin-top:4px; }
+  .footer-meta { font-family:var(--mono); font-size:10px; color:#5a5648; letter-spacing:0.08em; line-height:2; text-align:right; }
+  @media (max-width:640px) { .contact-block { padding:32px 24px; } .contact-row { flex-direction:column; gap:4px; } .footer-inner { flex-direction:column; } .footer-meta { text-align:left; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav-strip">
+    <a class="nav-item" href="index.html">The Argument</a>
+    <a class="nav-item" href="distinction.html">Distinction</a>
+    <a class="nav-item" href="applications/healthcare.html">Applications</a>
+    <a class="nav-item" href="documentation.html">Documentation</a>
+    <a class="nav-item active" href="commercial.html">Commercial</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Commercial</div>
+    <h1>Let's build<br><em>something real.</em></h1>
+    <p class="hero-intro">AXIOM is a proof of concept built from working components. The right next step is an NDA conversation with a technically ambitious organisation that has a real problem this infrastructure solves. Not a sales process — a builder conversation.</p>
+  </header>
+
+  <section class="section">
+    <div class="section-num">01 — How To Engage</div>
+    <h2>Three paths.<br><em>Pick the one that fits.</em></h2>
+    <div class="engagement-grid">
+      <div class="eng-card">
+        <div class="eng-rule"></div>
+        <div class="eng-type">Path 01</div>
+        <div class="eng-title">Technical Conversation</div>
+        <div class="eng-desc">A 30-minute call with a CTO, principal engineer, or technical founder. No deck. No pitch. Walk through the architecture, ask the hard questions, see if there's a problem worth solving together. Start here.</div>
+      </div>
+      <div class="eng-card">
+        <div class="eng-rule"></div>
+        <div class="eng-type">Path 02</div>
+        <div class="eng-title">NDA Technical Brief</div>
+        <div class="eng-desc">Full implementation detail, rule engine specification, SCP capsule schema, cryptographic architecture, and deployment guides — available under NDA to qualified organisations. Serious technical review only.</div>
+      </div>
+      <div class="eng-card">
+        <div class="eng-rule"></div>
+        <div class="eng-type">Path 03</div>
+        <div class="eng-title">Domain Pilot</div>
+        <div class="eng-desc">A scoped pilot deployment for a specific domain — healthcare, legal, enterprise knowledge. Real data, real infrastructure, real validation. Proof that AXIOM does what it says before any commercial commitment.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-num">02 — Who This Is For</div>
+    <h2>Not every organisation.<br><em>The right ones.</em></h2>
+    <p>AXIOM is not a mass-market product. It is infrastructure for organisations where knowledge quality is a liability question — where a wrong answer has a consequence, where an audit trail is not optional, where data sovereignty is a legal requirement.</p>
+    <p>The right organisations are <strong>technically ambitious, regulated or compliance-sensitive, and frustrated by what general AI deployments actually deliver</strong> when the stakes are real. They understand the difference between a capable demonstration and a trustworthy production system.</p>
+    <p>If that is your organisation — or if you are building for organisations like that — this is a conversation worth having.</p>
+  </section>
+
+  <div class="contact-block">
+    <div class="contact-label">Get in touch · Giblets Forge Ltd</div>
+    <h3>I wanted it. So I forged it. Now forge yours.</h3>
+    <p>AXIOM was built by a single developer, on a phone, around a full-time job, from first principles. The working components exist. The architecture has been stress-tested to enterprise-grade depth. What it needs now is the right partner — an organisation with a real problem and the technical ambition to solve it properly.</p>
+    <p><strong>I am open to senior technical contributor roles, pilot engagements, and NDA conversations with technically serious organisations.</strong> I am not looking for a sales process. I am looking for the right room.</p>
+    <div class="contact-details">
+      <div class="contact-row"><span class="contact-key">Name</span><span class="contact-val">James Gilbert — JamesTheGiblet</span></div>
+      <div class="contact-row"><span class="contact-key">Brand</span><span class="contact-val">Giblets Forge Ltd · Giblets Creations</span></div>
+      <div class="contact-row"><span class="contact-key">Location</span><span class="contact-val">Upper Heyford, Oxfordshire, UK</span></div>
+      <div class="contact-row"><span class="contact-key">LinkedIn</span><span class="contact-val">linkedin.com/in/jamesthegibet</span></div>
+      <div class="contact-row"><span class="contact-key">NDA requests</span><span class="contact-val">Via LinkedIn message — reference AXIOM</span></div>
+      <div class="contact-row"><span class="contact-key">Built on</span><span class="contact-val">Termux · Samsung S24 Ultra · Hetzner VPS</span></div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Giblets <em>Forge.</em></div>
+      <div class="footer-tagline">I wanted it. So I forged it. Now forge yours.</div>
+    </div>
+    <div class="footer-meta">
+      AXIOM · Epistemic Infrastructure<br>
+      This architecture was stress-tested using a general LLM as an external review tool.<br>
+      The LLM was not in the pipeline. It never is.
+    </div>
+  </div>
+</footer>
+</body>
+</html>

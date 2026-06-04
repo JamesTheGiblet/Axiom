@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4f1eb; --bg-dark:#1a1814; --surface:#edeae2; --border:#c8c2b4; --text:#2a2820; --text-mid:#5a5648; --text-dim:#9a9488; --accent:#8b1a1a; --accent-bg:rgba(139,26,26,0.05); --serif:'Cormorant Garamond',serif; --mono:'Courier Prime',monospace; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--serif); font-size:16px; line-height:1.7; min-height:100vh; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; }
+  .page { max-width:900px; margin:0 auto; padding:0 24px; }
+  .nav-strip { display:flex; border-bottom:1px solid var(--border); overflow-x:auto; }
+  .nav-item { font-family:var(--mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); padding:16px 24px; border-right:1px solid var(--border); white-space:nowrap; text-decoration:none; display:inline-block; transition:color 0.2s,background 0.2s; }
+  .nav-item:hover { color:var(--text); background:var(--surface); }
+  .nav-item.active { color:var(--accent); background:var(--accent-bg); }
+  .hero { padding:80px 0 60px; border-bottom:2px solid var(--text); }
+  .hero-eyebrow { font-family:var(--mono); font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:16px; }
+  .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--accent); }
+  h1 { font-size:clamp(36px,6vw,72px); font-weight:300; color:var(--text); line-height:1.1; letter-spacing:-0.02em; margin-bottom:32px; }
+  h1 em { font-style:italic; color:var(--accent); }
+  .coming { padding:80px 0; text-align:center; }
+  .coming-label { font-family:var(--mono); font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--text-dim); margin-bottom:24px; }
+  .coming p { font-size:17px; color:var(--text-mid); max-width:500px; margin:0 auto 32px; line-height:1.8; }
+  .doc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); margin:48px 0; text-align:left; }
+  .doc-card { background:var(--bg); padding:24px 20px; }
+  .doc-card-label { font-family:var(--mono); font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--text-dim); margin-bottom:8px; }
+  .doc-card-title { font-size:15px; font-weight:600; color:var(--text); margin-bottom:6px; }
+  .doc-card-desc { font-size:12px; color:var(--text-mid); line-height:1.6; }
+  .doc-card-status { font-family:var(--mono); font-size:9px; letter-spacing:0.1em; color:var(--accent); margin-top:12px; }
+  .footer { background:var(--bg-dark); color:#c8c2b4; padding:48px 0; margin-top:80px; }
+  .footer-inner { max-width:900px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px; }
+  .footer-brand { font-family:var(--serif); font-size:24px; font-weight:300; color:#f4f1eb; }
+  .footer-brand em { font-style:italic; color:#c44; }
+  .footer-meta { font-family:var(--mono); font-size:10px; color:#5a5648; letter-spacing:0.08em; line-height:2; text-align:right; }
+  @media (max-width:640px) { .footer-inner { flex-direction:column; } .footer-meta { text-align:left; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav-strip">
+    <a class="nav-item" href="index.html">The Argument</a>
+    <a class="nav-item" href="distinction.html">Distinction</a>
+    <a class="nav-item" href="applications/healthcare.html">Applications</a>
+    <a class="nav-item active" href="documentation.html">Documentation</a>
+    <a class="nav-item" href="commercial.html">Commercial</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-eyebrow">Documentation</div>
+    <h1>Technical<br><em>Reference.</em></h1>
+  </header>
+
+  <div class="coming">
+    <div class="coming-label">In preparation · Available under NDA</div>
+    <p>Full technical documentation is available to qualified organisations under NDA. The following documents are in preparation for public release.</p>
+
+    <div class="doc-grid">
+      <div class="doc-card">
+        <div class="doc-card-label">Developer Docs</div>
+        <div class="doc-card-title">Integration Guide</div>
+        <div class="doc-card-desc">API schema for ingestion and retrieval endpoints. Authentication, rate limits, response formats.</div>
+        <div class="doc-card-status">In preparation</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-label">Architecture</div>
+        <div class="doc-card-title">Rule Engine Specification</div>
+        <div class="doc-card-desc">Complete specification of the deterministic scoring rules, domain taxonomy structure, and Leighton Weight formula.</div>
+        <div class="doc-card-status">Available under NDA</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-label">Data Governance</div>
+        <div class="doc-card-title">Taxonomy Versioning</div>
+        <div class="doc-card-desc">How domain taxonomies are versioned, how capsules are validated against historical taxonomy states, and how updates are managed.</div>
+        <div class="doc-card-status">In preparation</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-label">Deployment</div>
+        <div class="doc-card-title">Hardware Profiles</div>
+        <div class="doc-card-desc">Minimum and recommended hardware specifications for mobile, tablet, workstation, and edge node deployments.</div>
+        <div class="doc-card-status">In preparation</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-label">Security</div>
+        <div class="doc-card-title">Cryptographic Architecture</div>
+        <div class="doc-card-desc">SCP capsule signing, DAG causal chaining, key management, revocation protocol, and CRDT sync model.</div>
+        <div class="doc-card-status">Available under NDA</div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-card-label">SCP Protocol</div>
+        <div class="doc-card-title">Capsule Schema</div>
+        <div class="doc-card-desc">Full JSON schema for Semantic Capsule Protocol records including scoring profiles, justification fields, and causal chain references.</div>
+        <div class="doc-card-status">Available under NDA</div>
+      </div>
+    </div>
+
+    <p style="font-family:var(--mono); font-size:11px; color:var(--text-dim); letter-spacing:0.05em;">To request documentation access — contact via the Commercial page.</p>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Giblets <em>Forge.</em></div>
+    <div class="footer-meta">AXIOM · Epistemic Infrastructure<br>The LLM was not in the pipeline. It never is.</div>
+  </div>
+</footer>
+</body>
+</html>
